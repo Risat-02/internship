@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>login</title>
+  </head>
+  <body>
+    <label>Email: </label>
+    <input type="text" id="name" />
+    <label>Password: </label>
+    <input type="password" id="pass" />
+    <button onclick="submit()">Submit</button>
+    <script>
+      let dbmail = "abc@gmail.com";
+      let dbpass = "1234a";
+      function submit() {
+        let mail = document.getElementById("name").value;
+        let pass = document.getElementById("pass").value;
+        if (!mail || !pass) {
+          window.alert("Input correctly");
+        } else if (mail === dbmail && pass === dbpass) {
+          window.alert("Login successful");
+        } else {
+          window.alert("Invalid credentials");
+        }
+      }
+    </script>
+  </body>
+</html>

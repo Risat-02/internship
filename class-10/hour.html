@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const second = 15000;
+      const min = second / 60;
+      const hour = Math.trunc(min / 60);
+      const remaining_min = min % 60;
+      document.write(hour, " hour", min, " min");
+    </script>
+  </body>
+</html>

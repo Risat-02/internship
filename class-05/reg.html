@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Page</title>
+  </head>
+  <body>
+    <h2 style="color: blue; text-align: center">This is a Registration Page</h2>
+    <fieldset>
+      <legend>Application Form</legend>
+      <form>
+        <table cellpadding="10">
+          <tr>
+            <td>Name</td>
+            <td>:</td>
+            <td>
+              <input type="text" name="name" placeholder="enter your name" />
+            </td>
+          </tr>
+          <tr>
+            <td>Email</td>
+            <td>:</td>
+            <td>
+              <input type="text" name="mail" placeholder="enter your email" />
+            </td>
+          </tr>
+          <tr>
+            <td>Password</td>
+            <td>:</td>
+
+            <td>
+              <input
+                type="password"
+                name="pwd"
+                placeholder="enter your password"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td>Gender</td>
+            <td>:</td>
+
+            <td>
+              <input type="radio" name="gender" checked /> <small>Male</small>
+              <input type="radio" name="gender" /> <small>Female</small>
+              <input type="radio" name="gender" /> <small>Others</small>
+            </td>
+          </tr>
+          <tr>
+            <td>Department</td>
+            <td>:</td>
+
+            <td>
+              <select name="dept">
+                <option>Select DEPT*</option>
+                <option selected>CSE</option>
+                <option>EEE</option>
+                <option>CE</option>
+                <option>Bangla</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="3">
+              <input type="checkbox" name="checked" /> I have read the terms and
+              policy
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>Already have an account? <a href="login.html">Login</a></p>
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td>
+              <button><a href="profile.html">Registration</a></button>
+            </td>
+          </tr>
+        </table>
+      </form>
+    </fieldset>
+  </body>
+</html>
