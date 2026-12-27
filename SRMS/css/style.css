@@ -1,0 +1,11 @@
+body{
+    background-color: rgb(44, 43, 43);
+}
+.h1{
+    color: white;
+}
+form{
+    background: #fff;
+    border-radius: 5%;
+    box-shadow: 10px 10px rgba(90, 132, 72, 0.351);
+}

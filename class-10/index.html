@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript</title>
+    <!-- <link rel="stylesheet" href="css/style.css" /> -->
+  </head>
+  <body>
+    <p id="head-p">hello from <span>p tag</span> in body</p>
+    <script>
+      document.write("hello world");
+      let p_value = document.getElementById("head-p").innerText;
+      let p_innerhtml = document.getElementById("head-p").innerHTML;
+      let style_p = document.getElementById("head-p");
+      console.log(p_value);
+      console.log(p_innerhtml);
+      style_p.style.color = "red";
+    </script>
+  </body>
+</html>

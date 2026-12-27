@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ফর্ম যাচাইকরণ</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      width: 320px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px #0002;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    input.error {
+      border-color: red;
+    }
+
+    .error-message {
+      color: red;
+      font-size: 12px;
+      margin-top: 5px;
+      display: block;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #success {
+      color: green;
+      text-align: center;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>নিবন্ধন ফর্ম</h2>
+
+    <form id="myForm" novalidate>
+
+      <div class="form-group">
+        <label for="name">আপনার পূর্ণ নাম</label>
+        <input type="text" id="name"
+               placeholder="আপনার নাম লিখুন">
+        <span class="error-message" id="nameError"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">ইমেইল ঠিকানা</label>
+        <input type="text" id="email"
+               placeholder="আপনার ইমেইল লিখুন">
+        <span class="error-message" id="emailError"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">পাসওয়ার্ড</label>
+        <input type="password" id="password"
+               placeholder="পাসওয়ার্ড লিখুন">
+        <span class="error-message" id="passwordError"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">পাসওয়ার্ড নিশ্চিত করুন</label>
+        <input type="password" id="confirmPassword"
+               placeholder="আবার পাসওয়ার্ড লিখুন">
+        <span class="error-message" id="confirmError"></span>
+      </div>
+
+      <button type="submit">নিবন্ধন করুন</button>
+      <p id="success"></p>
+
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("myForm");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // ইনপুটের তথ্য সংগ্রহ
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+      // আগের ভুলের বার্তা মুছে ফেলা
+      document.querySelectorAll(".error-message")
+        .forEach(error => error.textContent = "");
+
+      document.querySelectorAll("input")
+        .forEach(input => input.classList.remove("error"));
+
+      document.getElementById("success").textContent = "";
+
+      let isValid = true;
+
+      function showError(inputId, errorId, message) {
+        document.getElementById(inputId).classList.add("error");
+        document.getElementById(errorId).textContent = message;
+        isValid = false;
+      }
+
+      // নাম যাচাই
+      if (name === "") {
+        showError("name", "nameError", "নাম লিখুন");
+      } else if (name.length < 3) {
+        showError("name", "nameError",
+                  "নাম কমপক্ষে ৩ অক্ষরের হতে হবে");
+      }
+
+      // ইমেইল যাচাই
+      const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (email === "") {
+        showError("email", "emailError",
+                  "ইমেইল ঠিকানা লিখুন");
+      } else if (!emailPattern.test(email)) {
+        showError("email", "emailError",
+                  "সঠিক ইমেইল ঠিকানা লিখুন");
+      }
+
+      // পাসওয়ার্ড যাচাই
+      if (password === "") {
+        showError("password", "passwordError",
+                  "পাসওয়ার্ড লিখুন");
+      } else if (password.length < 8) {
+        showError("password", "passwordError",
+                  "পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে");
+      }
+
+      // পাসওয়ার্ড নিশ্চিতকরণ যাচাই
+      if (confirmPassword === "") {
+        showError("confirmPassword", "confirmError",
+                  "আবার পাসওয়ার্ড লিখুন");
+      } else if (password !== confirmPassword) {
+        showError("confirmPassword", "confirmError",
+                  "দুটি পাসওয়ার্ড মিলছে না");
+      }
+
+      // সফল হলে বার্তা দেখানো
+      if (isValid) {
+        document.getElementById("success").textContent =
+          "নিবন্ধন সফল হয়েছে!";
+
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>

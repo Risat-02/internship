@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <label>GPA: </label>
+    <input type="text" id="gpa" />
+    <button onclick="checkResult()">Check letter grade</button>
+    <script>
+      function checkResult() {
+        const gpa = parseFloat(document.getElementById("gpa").value);
+        let grade;
+        switch (true) {
+          case gpa > 5 || gpa < 0:
+            grade = "invalid gpa";
+            break;
+          case gpa >= 4.0:
+            grade = "A+";
+            break;
+          case gpa >= 4:
+            grade = "A";
+            break;
+          case gpa >= 2:
+            grade = "B";
+          case gpa >= 1:
+            grade = "C";
+            break;
+          default:
+            grade = "Fail";
+        }
+      }
+    </script>
+  </body>
+</html>

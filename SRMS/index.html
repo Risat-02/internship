@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Result Management System</title>
+    <link rel="stylesheet" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container-md">
+      <p class="h1 text-center my-5">Student Result Management System</p>
+      <form class="border p-5 border-5" style="width: 50%; margin: auto">
+        <div class="mb-3">
+          <label for="student-name" class="form-label">Student name: </label>
+          <input
+            type="text"
+            class="form-control"
+            id="inputname"
+            placeholder="Enter your name"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="bangla" class="form-label">Bangla: </label>
+          <input
+            type="number"
+            class="form-control"
+            id="inputscorebangla"
+            placeholder="Enter the score of this subject"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="english" class="form-label">English: </label>
+          <input
+            type="number"
+            class="form-control"
+            id="inputscoreenglish"
+            placeholder="Enter the score of this subject"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="math" class="form-label">Mathematcis: </label>
+          <input
+            type="number"
+            class="form-control"
+            id="inputscoremath"
+            placeholder="Enter the score of this subject"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="science" class="form-label">Science: </label>
+          <input
+            type="number"
+            class="form-control"
+            id="inputscorescience"
+            placeholder="Enter the score of this subject"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="ict" class="form-label">ICT: </label>
+          <input
+            type="number"
+            placeholder="Enter the score of this subject"
+            class="form-control"
+            id="inputscoreict"
+          />
+        </div>
+
+        <!-- Button trigger modal -->
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#exampleModal"
+          onclick="checkResult()"
+        >
+          Check Result
+        </button>
+      </form>
+
+      <!-- Modal -->
+      <div
+        class="modal fade"
+        id="exampleModal"
+        tabindex="-1"
+        aria-labelledby="exampleModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5" id="exampleModalLabel">
+                Your Result
+              </h1>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body">
+              <h2>Student Name : <span id="oname"></span></h2>
+              <h2>Total Marks : <span id="otmarks"></span></h2>
+              <h2>Average Marks : <span id="oavg"></span></h2>
+              <h2>Final Grade : <span id="ofinalgrade"></span></h2>
+              <h2>Status : <span id="ostatus"></span></h2>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/bootstrap.bundle.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
